@@ -33,7 +33,7 @@ h1{font-size:16px}button,select,input{font-size:13px;padding:4px 8px}}
 <div id="gate" style="display:none"><div class="box"><h2>לוח גאנט שנתי</h2>
 <p>הזינו סיסמה כדי לצפות בלוח</p><input id="pw" type="password" placeholder="סיסמה">
 <button onclick="checkPw()">כניסה</button><p id="pwerr" style="color:#b00"></p></div></div>
-<header><h1>לוח גאנט שנתי — אמי״ת איתן <span class="upd">עודכן 30/12/2026 08:37</span></h1>
+<header><h1>לוח גאנט שנתי — אמי״ת איתן <span class="upd">עודכן 30/12/2026 12:02</span></h1>
 <div class="bar" id="grades"></div>
 <div class="bar" style="margin-top:6px">
 <select id="cls"><option value="">כל הכיתות</option></select>
@@ -86,7 +86,7 @@ function render(){const main=document.getElementById('main');main.innerHTML='';
    const day=document.createElement('div');day.className='day'+(ds===today?' today':'')+(i===6?' shabbat':'');
    day.innerHTML='<div class="dhead"><b>'+dow[i]+'</b> '+d.getDate()+'/'+(d.getMonth()+1)+'<br>'+heb.format(d)+'</div>';
    const evs=EVENTS.filter(e=>e.startDate<=ds&&e.endDate>=ds&&match(e))
-     .sort((a,b)=>{const ka=sortKey(a),kb=sortKey(b);return ka[0]-kb[0]||ka[1]-kb[1]||ka[2].localeCompare(kb[2],'he')});
+     .sort((a,b)=>{const ka=sortKey(a),kb=sortKey(b);return ka[0]-kb[0]||ka[1]-kb[1]||ka[2]-kb[2]||ka[3].localeCompare(kb[3],'he')});
    let lastGroup=0;
    evs.forEach(e=>{const grp=e.staff?2:(timeKey(e)>=20?1:0);
     if(grp>lastGroup&&day.querySelector('.ev')){const s=document.createElement('div');s.className='sep';day.appendChild(s)}
