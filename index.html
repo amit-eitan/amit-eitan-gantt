@@ -13,7 +13,7 @@ button.on{background:#1f3a5f;color:#fff;border-color:#1f3a5f}
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin-left:3px}
 main{max-width:1400px;margin:0 auto;padding:12px;overflow-x:auto}
 .week{min-width:1050px}
-.week{margin-bottom:18px}.wtitle{font-weight:700;margin:10px 2px 6px;color:#1f3a5f}
+.week{margin-bottom:18px;scroll-margin-top:150px}.wtitle{font-weight:700;margin:10px 2px 6px;color:#1f3a5f}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .day{background:#fff;border:1px solid #e6e6e3;border-radius:10px;padding:6px;min-height:74px}
 .day.today{border-color:#1f3a5f;box-shadow:0 0 0 1px #1f3a5f}
@@ -33,7 +33,7 @@ h1{font-size:16px}button,select,input{font-size:13px;padding:4px 8px}}
 <div id="gate" style="display:none"><div class="box"><h2>לוח גאנט שנתי</h2>
 <p>הזינו סיסמה כדי לצפות בלוח</p><input id="pw" type="password" placeholder="סיסמה">
 <button onclick="checkPw()">כניסה</button><p id="pwerr" style="color:#b00"></p></div></div>
-<header><h1>לוח גאנט שנתי — אמי״ת איתן <span class="upd">עודכן 30/12/2026 12:02</span></h1>
+<header><h1>לוח גאנט שנתי — אמי״ת איתן <span class="upd">עודכן 30/12/2026 12:06</span></h1>
 <div class="bar" id="grades"></div>
 <div class="bar" style="margin-top:6px">
 <select id="cls"><option value="">כל הכיתות</option></select>
@@ -51,7 +51,7 @@ const CLASSES={'ז':['ז1','ז2','ז3','ז4'],'ח':['ח1','ח2','ח3','ח4'],'ט
 let grade='';
 const heb=new Intl.DateTimeFormat('he-u-ca-hebrew',{day:'numeric',month:'long'});
 const dow=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
-function dstr(d){return d.toISOString().slice(0,10)}
+function dstr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function evGrades(e){if(e.classIds&&e.classIds.length)return[...new Set(e.classIds.map(c=>c.replace(/[0-9]/g,'')))];return e.grades||[]}
 function bg(e){const g=evGrades(e);if(e.staff&&!g.length)return COLORS.staff;if(!g.length)return COLORS.all;
  if(g.length===1)return COLORS[g[0]];const p=100/g.length;
@@ -97,8 +97,8 @@ function render(){const main=document.getElementById('main');main.innerHTML='';
     el.appendChild(document.createTextNode(e.title));day.appendChild(el)});
    days.appendChild(day)}
   sec.appendChild(days);main.appendChild(sec)}}
-function goToday(){const d=new Date();d.setDate(d.getDate()-d.getDay());
- document.getElementById('w'+dstr(d))?.scrollIntoView({behavior:'smooth'})}
+function goToday(instant){const d=new Date();d.setDate(d.getDate()-d.getDay());
+ document.getElementById('w'+dstr(d))?.scrollIntoView({behavior:instant?'auto':'smooth'})}
 const gb=document.getElementById('grades');
 ['',...GRADES].forEach(g=>{const b=document.createElement('button');b.textContent=g?g+'׳':'כל השכבות';
  if(!g)b.className='on';b.onclick=()=>{grade=g;gb.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render()};gb.appendChild(b)});
@@ -112,5 +112,5 @@ async function checkPw(){const v=document.getElementById('pw').value;
  if(h===PWHASH){sessionStorage.setItem('gantt-ok','1');document.getElementById('gate').style.display='none'}
  else document.getElementById('pwerr').textContent='סיסמה שגויה'}
 if(PWHASH&&sessionStorage.getItem('gantt-ok')!=='1')document.getElementById('gate').style.display='flex';
-render();goToday();
+render();goToday(true);
 </script></body></html>
